@@ -181,8 +181,10 @@ export default class RouteLocation implements IRouteLocation {
 
     this.LocatingError =
       typeof json.LocatingError !== "undefined" ? json.LocatingError : null;
-    this.RouteGeometry =
-      typeof json.RouteGeometry !== "undefined" ? json.RouteGeometry : null;
+    // ArmCalc may return geometry at ARM 0 for a closed milepost.
+    const closed =
+      this.ArmCalcReturnCode === 299 || this.ArmCalcEndReturnCode === 299;
+    this.RouteGeometry = closed ? null : json.RouteGeometry ?? null;
     this.EventPoint =
       typeof json.EventPoint !== "undefined" ? json.EventPoint : null;
     this.Distance = typeof json.Distance !== "undefined" ? json.Distance : null;
